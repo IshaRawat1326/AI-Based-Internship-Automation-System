@@ -1,0 +1,339 @@
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Dashboard</h2>
+<button id="assignBtn">Get Internship</button>
+<button id="completeBtn">Mark Completed</button>
+<button id="certificateBtn">Download Certificate</button>
+<div id="internship"></div>
+<script>
+const token = localStorage.getItem('token');
+const userId = localStorage.getItem('userId');
+
+
+document.getElementById('assignBtn').addEventListener('click', async()=>{
+const res = await fetch(`http://localhost:5000/api/internships/assign/${userId}`,{
+headers:{'Authorization':`Bearer ${token}`}
+});
+const data = await res.json();
+if(res.ok){
+// document.getElementById('internship').innerText = JSON.stringify(data.internship,null,2);
+// document.getElementById('internship').innerHTML = `<pre>${JSON.stringify(data.internship, null, 2)}</pre>`;
+document.getElementById('internship').innerHTML = `<pre>${JSON.stringify(data.internship,null,2)}</pre>`;
+
+
+
+
+
+const i = data.internship;
+document.getElementById('internship').innerHTML = `
+  <div style="
+    background:#f9f9ff;
+    border:1px solid #ccc;
+    border-radius:15px;
+    padding:20px;
+    max-width:500px;
+    margin:20px auto;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    font-family:Arial, sans-serif;
+  ">
+    <h3 style="color:#333; text-align:center;">🎯 ${i.title}</h3>
+    <p><strong>🏢 Company:</strong> ${i.company}</p>
+    <p><strong>📍 Location:</strong> ${i.location}</p>
+    <p><strong>💰 Stipend:</strong> ${i.stipend}</p>
+    <p><strong>🕒 Duration:</strong> ${i.durationDays} days</p>
+    <p><strong>📅 Assigned On:</strong> ${new Date(i.assignedAt).toLocaleDateString()}</p>
+    <p><strong>⏰ Deadline:</strong> ${new Date(i.deadline).toLocaleDateString()}</p>
+    <p><strong>📊 Status:</strong> <span style="color:${i.status==='ongoing'?'green':'gray'}">${i.status}</span></p>
+    <p><strong>🧠 Required Skills:</strong></p>
+    <ul>
+      ${i.skills.map(skill => `<li>${skill}</li>`).join('')}
+    </ul>
+  </div>
+`;
+
+
+
+
+
+
+
+
+
+}else{
+alert(data.message);
+}
+});
+
+
+document.getElementById('completeBtn').addEventListener('click', async()=>{
+const res = await fetch(`http://localhost:5000/api/internships/complete/${userId}`,{
+method:'POST', headers:{'Authorization':`Bearer ${token}`}
+});
+const data = await res.json();
+alert(data.message);
+});
+
+
+document.getElementById('certificateBtn').addEventListener('click', ()=>{
+window.location='certificate.html';
+});
+</script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Body and general styling */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Buttons */
+    button {
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    /* Message box */
+    #message {
+      margin-bottom: 20px;
+    }
+
+    .msg {
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      max-width: 500px;
+      margin: 0 auto 20px auto;
+    }
+
+    .msg.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .msg.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Internship card grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+      padding: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      text-align: left;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+      color: #007bff;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    ul {
+      list-style-type: "✅ ";
+      margin-left: 20px;
+      color: #333;
+    }
+
+    .status {
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .status.ongoing { color: green; }
+    .status.completed { color: blue; }
+    .status.missed { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Dashboard</h2>
+  <button id="assignBtn">Get Internship</button>
+  <button id="completeBtn">Mark Completed</button>
+  <button id="certificateBtn">Download Certificate</button>
+
+  <!-- Message container -->
+  <div id="message"></div>
+
+  <!-- Internship cards container -->
+  <div id="internship"></div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const userId = localStorage.getItem('userId');
+
+    // Assign new internship
+    document.getElementById('assignBtn').addEventListener('click', async () => {
+      const res = await fetch(`http://localhost:5000/api/internships/assign/${userId}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        showMessage("Internship assigned successfully!", "success");
+
+        // Display the assigned internship immediately
+        const i = data.internship;
+        const card = `
+          <div class="card">
+            <h2>${i.title}</h2>
+            <p><strong>🏢 Company:</strong> ${i.company}</p>
+            <p><strong>📍 Location:</strong> ${i.location}</p>
+            <p><strong>💰 Stipend:</strong> ${i.stipend}</p>
+            <p><strong>🕒 Duration:</strong> ${i.durationDays} days</p>
+            <p><strong>📅 Assigned:</strong> ${new Date(i.assignedAt).toLocaleDateString()}</p>
+            <p><strong>⏰ Deadline:</strong> ${new Date(i.deadline).toLocaleDateString()}</p>
+            <p><strong>📊 Status:</strong> <span class="status ${i.status}">${i.status}</span></p>
+            <p><strong>🧠 Skills:</strong></p>
+            <ul>${i.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+        `;
+
+        // Add it to the top of the grid
+        const internshipDiv = document.getElementById('internship');
+        const existingGrid = internshipDiv.querySelector('.grid');
+        if (existingGrid) {
+          existingGrid.insertAdjacentHTML('afterbegin', card);
+        } else {
+          internshipDiv.innerHTML = `<div class="grid">${card}</div>`;
+        }
+
+      } else {
+        showMessage(data.message, "error");
+      }
+    });
+
+    // Mark internship as complete
+    document.getElementById('completeBtn').addEventListener('click', async () => {
+      const res = await fetch(`http://localhost:5000/api/internships/complete/${userId}`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showMessage(data.message, "success");
+        loadHistory();
+      } else {
+        showMessage(data.message, "error");
+      }
+    });
+
+    // Certificate page
+    document.getElementById('certificateBtn').addEventListener('click', () => {
+      window.location = 'certificate.html';
+    });
+
+    // Load all internships
+    async function loadHistory() {
+      const res = await fetch(`http://localhost:5000/api/internships/history/${userId}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+
+      if (res.ok && data.history.length > 0) {
+        const cards = data.history.map(i => `
+          <div class="card">
+            <h2>${i.title}</h2>
+            <p><strong>🏢 Company:</strong> ${i.company}</p>
+            <p><strong>📍 Location:</strong> ${i.location}</p>
+            <p><strong>💰 Stipend:</strong> ${i.stipend}</p>
+            <p><strong>🕒 Duration:</strong> ${i.durationDays} days</p>
+            <p><strong>📅 Assigned:</strong> ${new Date(i.assignedAt).toLocaleDateString()}</p>
+            <p><strong>⏰ Deadline:</strong> ${new Date(i.deadline).toLocaleDateString()}</p>
+            <p><strong>📊 Status:</strong> <span class="status ${i.status}">${i.status}</span></p>
+            <p><strong>🧠 Skills:</strong></p>
+            <ul>${i.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+
+        document.getElementById('internship').innerHTML = `<div class="grid">${cards}</div>`;
+      } else {
+        document.getElementById('internship').innerHTML = `<p>No internships assigned yet.</p>`;
+      }
+    }
+
+    // Show success/error message
+    function showMessage(msg, type="success") {
+      const messageDiv = document.getElementById('message');
+      messageDiv.innerHTML = `<div class="msg ${type}">${msg}</div>`;
+      setTimeout(() => { messageDiv.innerHTML = ""; }, 3000); // disappears after 3 sec
+    }
+
+    // Auto-load history on page load
+    loadHistory();
+  </script>
+</body>
+</html>

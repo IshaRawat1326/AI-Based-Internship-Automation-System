@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<h2>Your Certificate</h2>
+<div id="certificateArea" style="border:2px solid black; padding:20px; width:600px; text-align:center;">
+<h1>Certificate of Completion</h1>
+<p>This is to certify that</p>
+<h2 id="certName"></h2>
+<p>has successfully completed 6 internships</p>
+<p><i>Internship Automation Program</i></p>
+<p>Date: <span id="certDate"></span></p>
+</div>
+<button id="downloadBtn">Download as PDF</button>
+<script>
+const { jsPDF } = window.jspdf;
+document.getElementById('certName').innerText = localStorage.getItem('username') || 'Student';
+document.getElementById('certDate').innerText = new Date().toLocaleDateString();
+
+
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+const doc = new jsPDF();
+doc.text("Certificate of Completion", 60, 20);
+doc.text(`This is to certify that ${localStorage.getItem('username')}`, 20, 50);
+doc.text("has successfully completed 6 internships in Internship Automation Program.", 20, 70);
+doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 90);
+doc.save("certificate.pdf");
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Certificate</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f0f2f5;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #certificateArea {
+      border: 4px double #007bff;
+      border-radius: 15px;
+      padding: 40px;
+      width: 700px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    #certificateArea h1 {
+      color: #007bff;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    #certificateArea h2 {
+      font-size: 25px;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    #certificateArea p {
+      font-size: 18px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    #downloadBtn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    #downloadBtn:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    /* Optional logo */
+    #logo {
+      width: 80px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Your Certificate</h2>
+
+  <div id="certificateArea">
+    <!-- Optional logo -->
+    <!-- <img id="logo" src="logo.png" alt="Logo"> -->
+
+    <h1>Certificate of Completion</h1>
+    <p>This is to certify that</p>
+    <h2 id="certName"></h2>
+    <p>has successfully completed <strong>6 internships</strong></p>
+    <p><i>Internship Automation Program</i></p>
+    <p>Date: <span id="certDate"></span></p>
+  </div>
+
+  <button id="downloadBtn">Download as PDF</button>
+
+  <script>
+    // Ensure jsPDF is only declared once
+    const jsPDF = window.jspdf.jsPDF;
+
+    // Load username and date
+    const username = localStorage.getItem('username') || 'Student';
+    document.getElementById('certName').innerText = username;
+    document.getElementById('certDate').innerText = new Date().toLocaleDateString();
+
+    // PDF Generation
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'pt',
+        format: 'a4'
+      });
+
+      // Title
+      doc.setFontSize(30);
+      doc.setTextColor(0, 123, 255);
+      doc.text("Certificate of Completion", 250, 80);
+
+      // Subtitle
+      doc.setFontSize(20);
+      doc.setTextColor(0, 0, 0);
+      doc.text("This is to certify that", 250, 130);
+
+      // Name
+      doc.setFontSize(25);
+      doc.setTextColor(50,50,50);
+      doc.text(username, 250, 170);
+
+      // Description
+      doc.setFontSize(20);
+      doc.text("has successfully completed 6 internships", 250, 210);
+      doc.text("in the Internship Automation Program", 250, 230);
+
+      // Date
+      doc.setFontSize(16);
+      doc.text(`Date: ${new Date().toLocaleDateString()}`, 250, 270);
+
+      // Save PDF
+      doc.save(`${username}_certificate.pdf`);
+    });
+  </script>
+</body>
+</html>
